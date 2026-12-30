@@ -1,1 +1,24 @@
+def detect_phishing(sender, subject, body):
+    flags = []
+    bad_domains = ("secure-login.com", "verify-account.net")
+    keywords = ("urgent", "verify", "suspended", "password", "click here")
+
+    if not sender.lower().endswith(bad_domains) and any(k in sender.lower() for k in ("support-", "admin-")):
+        flags.append("Suspicious sender pattern")
+    if any(sender.lower().endswith(d) for d in bad_domains):
+        flags.append("Known suspicious sender domain")
+    if any(k in subject.lower() for k in ("urgent", "suspended", "action required")):
+        flags.append("Urgent subject line")
+    hits = [k for k in keywords if k in body.lower()]
+    if len(hits) >= 2:
+        flags.append(f"Phishing keywords: {hits}")
+
+    return ("PHISHING" if flags else "LEGITIMATE"), flags
+
+verdict, reasons = detect_phishing(
+    "admin-alert@verify-account.net",
+    "URGENT: Account Suspended",
+    "Click here to verify your password immediately."
+)
+print(verdict, reasons)
 
