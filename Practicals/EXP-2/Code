@@ -1,1 +1,18 @@
+import hashlib
+
+def sha256_file(path):
+    with open(path, "rb") as f:
+        return hashlib.file_digest(f, "sha256").hexdigest()
+
+evidence = "sample_evidence.txt"
+baseline_hash = sha256_file(evidence)
+
+custody_log = [
+    ("Officer A", "Collected", baseline_hash),
+    ("Analyst B", "Verified", sha256_file(evidence)),
+]
+
+for handler, action, h in custody_log:
+    status = "INTACT" if h == baseline_hash else "TAMPERED"
+    print(f"{handler} | {action} | {status} | {h[:12]}...")
 
