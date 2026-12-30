@@ -1,1 +1,11 @@
+import socket
+
+domain = "example.com"
+try:
+    host, aliases, ips = socket.gethostbyname_ex(domain)
+    print(f"Domain: {host}")
+    print(f"Aliases: {aliases}")
+    print(f"IP Addresses: {ips}")
+except socket.gaierror as e:
+    print("Lookup failed:", e)
 
