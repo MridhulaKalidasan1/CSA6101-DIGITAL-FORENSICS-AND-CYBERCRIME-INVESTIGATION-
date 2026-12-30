@@ -1,1 +1,15 @@
+from datetime import datetime
+
+stages = {
+    "1. Identification": "Located suspect drive and email export.",
+    "2. Preservation": "Created read-only image and recorded SHA-256 hash.",
+    "3. Collection": "Extracted logs, timestamps, and artifacts.",
+    "4. Examination & Analysis": "Correlated login failures and modified files.",
+    "5. Presentation": "Compiled findings into signed case report.",
+}
+
+print(f"DIGITAL FORENSICS REPORT ({datetime.now().isoformat(timespec='seconds')})")
+print("-" * 60)
+for stage, details in stages.items():
+    print(f"{stage}:\n  {details}")
 
