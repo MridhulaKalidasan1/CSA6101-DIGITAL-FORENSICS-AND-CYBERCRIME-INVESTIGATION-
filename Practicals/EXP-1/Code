@@ -1,1 +1,16 @@
+import os, time
+
+path = "sample_evidence.txt"
+with open(path, "w") as f:
+    f.write("Initial note")
+
+before = os.stat(path)
+time.sleep(1)
+with open(path, "a") as f:
+    f.write("\nInvestigator touched file")
+after = os.stat(path)
+
+print("Before mtime:", time.ctime(before.st_mtime))
+print("After  mtime:", time.ctime(after.st_mtime))
+print("Trace recorded:", before.st_mtime != after.st_mtime)
 
